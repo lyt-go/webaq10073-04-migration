@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>分包方案实测 | 打包审计台</title>
+    <link rel="stylesheet" href="./chunk-trials/trials.css">
+  </head>
+  <body>
+    <nav><a href="./">返回打包审计台</a><a href="./audit-lab.html">产物取证与预算复核</a></nav>
+    <main>
+      <h1>分包方案实测</h1>
+      <section aria-labelledby="run-title">
+        <h2 id="run-title">运行试测</h2>
+        <form id="trial">
+          <label>场景
+            <select name="recipe">
+              <option value="trace">依赖路径核对</option>
+              <option value="compare">产物差异核对</option>
+              <option value="explain">双语办理交接</option>
+              <option value="table">分段体积报告</option>
+              <option value="digest">校验制品摘要</option>
+            </select>
+          </label>
+          <label>方案
+            <select name="variant">
+              <option value="interactive">交互首开</option>
+              <option value="detail">完整复核</option>
+            </select>
+          </label>
+          <button type="submit">开始试测</button>
+        </form>
+        <p id="trial-status" role="status"></p>
+        <div id="trial-result" aria-live="polite"></div>
+      </section>
+      <section aria-labelledby="receipts-title">
+        <h2 id="receipts-title">签发试测回执</h2>
+        <form id="acceptance">
+          <label>本地试测 <select name="run" required></select></label>
+          <label>传输预算（字节） <input name="limit" type="number" min="0" max="10000000" required value="24000"></label>
+          <button type="submit">签发回执</button>
+        </form>
+        <p id="acceptance-status" role="status"></p>
+        <button id="export" type="button" disabled>下载试测回执</button>
+      </section>
+    </main>
+    <script type="module" src="./chunk-trials/main.js"></script>
+  </body>
+</html>

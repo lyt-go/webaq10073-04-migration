@@ -1,0 +1,32 @@
+:root {
+  font: 16px/1.6 system-ui, sans-serif;
+  color: #172e2c;
+  background: #eff6f1;
+}
+body { margin: 1.5rem auto; max-width: 52rem; padding: 0 1rem; }
+nav a { color: #235e52; }
+h1, h2, h3, p { margin: 0 0 .6rem; }
+section:empty { display: none; }
+main > :not(section:empty) {
+  background: white;
+  border: 1px solid #cadbd3;
+  border-radius: .65rem;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+button {
+  font: inherit;
+  border: 1px solid #235e52;
+  border-radius: .35rem;
+  color: #174b40;
+  background: #f6faf7;
+  cursor: pointer;
+  margin: .2rem .3rem .2rem 0;
+  padding: .2rem .55rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button[aria-pressed="true"] { background: #235e52; color: white; }
+img { display: block; max-width: 100%; }
+.profile-detail { margin-top: 1rem; }
+.profile-detail:empty { display: none; }
+.measurement-row { border-top: 1px solid #cadbd3; padding: .6rem 0; }
