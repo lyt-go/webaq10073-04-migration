@@ -5,8 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && vite build && vite build --base=/stage/ops/ --outDir=dist/stage/ops",
+    "build:root": "vue-tsc --noEmit && vite build",
+    "build:stage": "vite build --base=/stage/ops/ --outDir=dist/stage/ops",
+    "build:releases": "npm run build:root && npm run build:stage",
     "preview": "vite preview",
+    "serve:releases": "node scripts/serve-releases.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

@@ -3,52 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
     <title>产物取证与预算复核</title>
   </head>
   <body>
     <main>
       <nav aria-label="页面导航"><a href="./">返回打包审计台</a> · <a href="#review">预算复核</a> · <a href="#reports">审计签发</a></nav>
       <h1>产物取证与预算复核</h1>
+      <p id="release-badge" class="release-badge" data-testid="release-badge" role="note">正在识别当前发布路径…</p>
       <section aria-labelledby="record-heading">
         <h2 id="record-heading">浏览器取证</h2>
         <form id="capture-form">
-          <label>登记编号 <input id="registration" name="registration" value="SCAN-1001" required maxlength="48"></label>
+          <label>登记编号 <input id="registration" name="registration" value="SCAN-1001" required maxlength="48" data-testid="registration-input"></label>
           <label>产物入口
-            <select id="target" name="target">
+            <select id="target" name="target" data-testid="target-select">
               <option value="graph">依赖图谱</option>
               <option value="compat">补丁验证</option>
               <option value="catalogue">资源目录</option>
             </select>
           </label>
-          <label><input id="detail" name="detail" type="checkbox"> 同时打开详情</label>
-          <button>采集该入口</button>
+          <label><input id="detail" name="detail" type="checkbox" data-testid="detail-checkbox"> 同时打开详情</label>
+          <button type="submit" data-testid="capture-submit">采集该入口</button>
         </form>
-        <p id="capture-status" role="status"></p>
-        <div id="result" aria-live="polite"></div>
-        <label>采集记录 <select id="evidence-select"></select></label>
+        <p id="capture-status" role="status" data-testid="capture-status"></p>
+        <div id="result" aria-live="polite" data-testid="result"></div>
+        <div id="detail-reopen" class="detail-reopen" data-testid="detail-reopen" aria-live="polite"></div>
+        <label>采集记录 <select id="evidence-select" data-testid="evidence-select"></select></label>
         <table>
           <caption>该次操作的实际资源请求</caption>
           <thead><tr><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th></tr></thead>
-          <tbody id="resources"></tbody>
+          <tbody id="resources" data-testid="resources-body"></tbody>
         </table>
       </section>
       <section id="review" aria-labelledby="review-heading">
         <h2 id="review-heading">预算复核</h2>
         <form id="review-form">
-          <label>传输上限（B） <input type="number" id="limit" min="0" step="1" value="12000" required></label>
-          <button>复核所选采集</button>
+          <label>传输上限（B） <input type="number" id="limit" name="limit" min="0" step="1" value="20000" required data-testid="limit-input"></label>
+          <label>预算经办 <input id="clerk-name" name="clerk" value="预算经办" maxlength="24" data-testid="clerk-input"></label>
+          <button type="submit" data-testid="review-submit">复核所选采集</button>
         </form>
-        <p id="review-status" role="status"></p>
-        <ul id="reviews"></ul>
+        <p id="review-status" role="status" data-testid="review-status"></p>
+        <ul id="reviews" class="review-list" data-testid="reviews-list"></ul>
       </section>
       <section id="reports" aria-labelledby="reports-heading">
         <h2 id="reports-heading">审计签发</h2>
         <form id="publish-form">
-          <label>预算复核结果 <select id="review-select"></select></label>
-          <button>签发审计报告</button>
+          <label>预算复核结果 <select id="review-select" data-testid="review-select"></select></label>
+          <button type="submit" data-testid="publish-submit">签发审计报告</button>
         </form>
-        <p id="publish-status" role="status"></p>
-        <ul id="report-list"></ul>
+        <p id="publish-status" role="status" data-testid="publish-status"></p>
+        <ul id="report-list" class="report-list" data-testid="report-list"></ul>
       </section>
     </main>
     <script type="module" src="./audit-lab/main.js"></script>

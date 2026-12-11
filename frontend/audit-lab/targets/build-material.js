@@ -1,5 +1,7 @@
-export async function readBuildManifest() {
-  const response = await fetch(`${import.meta.env.BASE_URL}audit-build-manifest.json`, { cache: 'no-cache' })
-  if (!response.ok) throw new Error('未找到生产构建清单，请从生产预览进入')
-  return response.json()
+import { readReleaseManifest } from './release.js'
+
+// 保留原有导出：返回构建清单对象。清单地址按当前发布路径推导，
+// 嵌套部署时请求 /stage/ops/audit-build-manifest.json，而不是站点根。
+export function readBuildManifest() {
+  return readReleaseManifest().then(envelope => envelope.manifest)
 }

@@ -13,3 +13,60 @@ caption { text-align: left; font-weight: 600; }
 th, td { border-bottom: 1px solid #e4ebf4; padding: 0.4rem; overflow-wrap: anywhere; }
 td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
 [role="status"] { min-height: 1.5em; }
+
+/* 发布路径徽标 */
+.release-badge {
+  display: inline-block; margin: 0.25rem 0 0.9rem; padding: 0.35rem 0.7rem;
+  border-radius: 999px; background: #e8f0fb; color: #17498d; font-size: 0.88rem;
+  border: 1px solid #c7d9f2;
+}
+.release-badge[data-release="stage-ops"] { background: #e7f6ee; color: #14663d; border-color: #b6e2c8; }
+
+/* 状态语气 */
+[data-tone="error"] { color: #a02020; font-weight: 600; }
+[data-tone="success"] { color: #14663d; font-weight: 600; }
+
+.pin-line { font-size: 0.86rem; color: #44566e; font-variant-numeric: tabular-nums; margin: 0.35rem 0; }
+.fact-list { margin: 0.4rem 0; padding-left: 1.3rem; }
+.detail-reopen { margin-top: 0.6rem; }
+.reopen-title { font-weight: 600; }
+
+.invalid-banner {
+  display: block; margin: 0.4rem 0; padding: 0.55rem 0.75rem;
+  background: #fdecec; border: 1px solid #f1b4b4; color: #8c1d1d;
+  border-radius: 0.4rem; font-size: 0.92rem;
+}
+.hint { color: #66788f; font-size: 0.86rem; }
+
+/* 复核 / 报告卡片 */
+.review-list, .report-list { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.7rem; }
+.review-card, .report-card {
+  border: 1px solid #dbe4ef; border-radius: 0.6rem; padding: 0.75rem 0.9rem;
+  background: #fbfdff;
+}
+.review-card.status-handed_over { border-color: #e3c98f; background: #fffaef; }
+.review-card.status-completed { border-color: #bfe3cf; background: #f6fdf9; }
+.review-card.status-claimed { border-color: #c7d9f2; background: #f7faff; }
+.review-card.highlight, .report-card.highlight { outline: 3px solid #2f7fd1; outline-offset: 2px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; justify-content: space-between; }
+.card-meta { margin: 0.4rem 0 0; color: #3c4d63; font-size: 0.9rem; }
+.report-lines { display: grid; gap: 0.15rem; }
+.report-line { display: block; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-top: 0.6rem; }
+.inline-field { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; }
+.inline-field input[type="number"] { width: 7.5rem; }
+.handover-field select { max-width: 22rem; }
+.status-pill {
+  display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px;
+  font-size: 0.8rem; border: 1px solid #c9d6e8; background: #eef3fa; color: #33507a;
+}
+.pill-pending_claim, .pill-open { background: #fff4e0; border-color: #ecd09a; color: #8a5a12; }
+.pill-claimed { background: #e8f0fb; border-color: #c7d9f2; color: #17498d; }
+.pill-completed { background: #e7f6ee; border-color: #b6e2c8; color: #14663d; }
+.pill-handed_over { background: #fdf0d9; border-color: #e3c98f; color: #8a5a12; }
+.pill-failed { background: #fdecec; border-color: #f1b4b4; color: #8c1d1d; }
+
+.btn-primary { background: #21589c; }
+.btn-secondary { background: #5b6b80; }
+.btn-warn { background: #b06a12; }
+.btn-primary[disabled], button[disabled].btn-primary { background: #9aa7b8; cursor: not-allowed; opacity: 1; }
